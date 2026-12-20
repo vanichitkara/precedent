@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1000" width="1500" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20297E"/>
+      <stop offset="1" stop-color="#0E1340"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#4F5DF0" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#4F5DF0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1500" height="1000" fill="url(#bg)"/>
+  <rect width="1500" height="1000" fill="url(#glow)"/>
+
+  <!-- icon + wordmark -->
+  <image href="icon.svg" x="110" y="120" width="190" height="190"/>
+  <text x="335" y="250" font-family="Avenir Next" font-weight="700" font-size="128" fill="#FFFFFF">Precedent</text>
+
+  <text font-family="Avenir Next" font-weight="600" font-size="58" fill="#FFFFFF">
+    <tspan x="112" y="420">Catch work that contradicts</tspan>
+    <tspan x="112" y="492">your team's decisions,</tspan>
+    <tspan x="112" y="564" fill="#FFB547">before it gets built.</tspan>
+  </text>
+  <text x="112" y="650" font-family="Avenir Next" font-weight="500" font-size="30" fill="#B9C0FF">Jira · Confluence · Rovo · MCP coding agents</text>
+
+  <!-- card 1: issue panel warning -->
+  <g transform="translate(112,790)">
+    <rect width="610" height="160" rx="22" fill="#FFFFFF"/>
+    <rect width="12" height="160" rx="6" fill="#F5A524"/>
+    <text x="42" y="58" font-family="Avenir Next" font-weight="700" font-size="30" fill="#172B4D">⚠ Conflicts with DL-3</text>
+    <text x="42" y="104" font-family="Avenir Next" font-weight="500" font-size="25" fill="#44546F">"New pricing service in Python"</text>
+    <text x="42" y="142" font-family="Avenir Next" font-weight="500" font-size="25" fill="#44546F">DL-3: Go or TypeScript only for new services</text>
+  </g>
+
+  <!-- card 2: coding agent -->
+  <g transform="translate(778,790)">
+    <rect width="610" height="160" rx="22" fill="#161B4A" stroke="#4F5DF0" stroke-width="3"/>
+    <text x="38" y="58" font-family="Menlo" font-weight="700" font-size="25" fill="#8F9BFF">&gt; coding agent</text>
+    <text x="38" y="104" font-family="Menlo" font-size="23" fill="#E6E8FF">Checked precedent first.</text>
+    <text x="38" y="142" font-family="Menlo" font-size="23" fill="#E6E8FF">Stopping: <tspan fill="#FFB547">DL-1</tspan> rules out MongoDB.</text>
+  </g>
+
+  <!-- right side: ledger list -->
+  <g transform="translate(905,350)" font-family="Avenir Next">
+    <text x="0" y="0" font-weight="700" font-size="26" fill="#8F9BFF" letter-spacing="3">DECISION LEDGER</text>
+    <g transform="translate(0,40)">
+      <rect width="483" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.08"/>
+      <text x="26" y="40" font-weight="700" font-size="26" fill="#FFB547">DL-1</text><text x="110" y="40" font-weight="600" font-size="26" fill="#FFFFFF">PostgreSQL only</text>
+      <text x="110" y="68" font-weight="500" font-size="21" fill="#B9C0FF">Accepted · 4 owners</text>
+    </g>
+    <g transform="translate(0,138)">
+      <rect width="483" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.08"/>
+      <text x="26" y="40" font-weight="700" font-size="26" fill="#FFB547">DL-2</text><text x="110" y="40" font-weight="600" font-size="26" fill="#FFFFFF">Versioned public APIs</text>
+      <text x="110" y="68" font-weight="500" font-size="21" fill="#B9C0FF">Accepted · review in March</text>
+    </g>
+    <g transform="translate(0,236)">
+      <rect width="483" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.08"/>
+      <text x="26" y="40" font-weight="700" font-size="26" fill="#FFB547">DL-3</text><text x="110" y="40" font-weight="600" font-size="26" fill="#FFFFFF">Go or TypeScript only</text>
+      <text x="110" y="68" font-weight="500" font-size="21" fill="#B9C0FF">Accepted · 2 conflicts caught</text>
+    </g>
+    <g transform="translate(0,334)">
+      <rect width="483" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFB547" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="26" y="40" font-weight="700" font-size="26" fill="#FFB547">DL-4</text><text x="110" y="40" font-weight="600" font-size="26" fill="#FFFFFF">Sentry for errors</text>
+      <text x="110" y="68" font-weight="500" font-size="21" fill="#B9C0FF">Proposed by an AI agent · Accept?</text>
+    </g>
+  </g>
+</svg>
