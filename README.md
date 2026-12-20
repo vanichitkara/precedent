@@ -12,7 +12,7 @@ Built for **Codegeist 2026** · Category: **Apps for Software Teams** · Bonus p
 
 ### Install
 
-**Installation link:** _TODO: add the production sharing link before submission._
+**Installation link:** [Install Precedent in Jira and Confluence](https://developer.atlassian.com/console/install/a53572ac-c92b-46a7-b125-e78dcfa1a1be?signature=AYABeCPK3EDhmFbf2Ixw4BFGKSMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB8M8EeHEtPmV54aTJ5e7HiAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNFja6gCzyBWtNY5ygIBEIA7Kk9AF%2BpwFXLMqimfsvDBFJzYjsm2N27r%2F80ayoRoCJSz1BRLRwusVSbngUhqMEYDb8xXS1983jsDGiUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGLi4QaRCC%2BKnNDJGUarjZOAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMptUhcP5DD3VD%2FYXvAgEQgDvd4kiZKCjKyvRHyMovjDQI2tpTiydGTHQdeVRrc4SG6RRMwyNWtRtiToYSjZI0xRPVC4m54yx5s8MtxAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAfnjsn9EEnjA%2BEokngv1BXAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxXMpi3vDX0cAPhWS4CARCAOxFVpC59dRkL%2FKZdhyXmglUx966UgSvFFde2TksYRktx1Be5iTVoE2%2F17p6xtKJ82rO%2FNl%2F%2BwAwcHOAuAgAAAAAMAAAQAAAAAAAAAAAAAAAAAN%2Bs32qNGb16%2BZXPtwD7PeX%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJtVi49NHQHjcg%2FwTVUk4l8dfsFZ0YHtxuk4%2BQtoOx0P3e4Dsrfj5HNdGWzHNfG02ocdLYm3CP%2FMUJ1cKbcQP2sxag%3D&product=jira&product=confluence)
 
 Your Codegeist demo site (`forge site provision`) has everything Precedent uses: Jira, Confluence, Rovo and the Teamwork Graph. Install from the link into **Jira**, then connect **Confluence** when prompted. No other configuration is needed.
 
@@ -128,6 +128,8 @@ Use `forge logs` while testing. Every agent and MCP action, visibility check and
 ## License
 
 [MIT](LICENSE). The agent skill in [`skills/check-against-decisions/SKILL.md`](skills/check-against-decisions/SKILL.md) is free to reuse in any agent.
+
+Privacy: see [PRIVACY.md](PRIVACY.md). Precedent stores data only in Forge storage on your site and sends nothing outside Atlassian.
 
 ## Scripts
 - `npm test`: unit tests covering ADF parsing, title prefixes, conflict rules on the seed data, candidate ranking, catch-up selection, the concurrent ID counter, permission filtering, and the Teamwork Graph query and parser
