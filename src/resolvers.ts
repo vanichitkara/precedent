@@ -8,6 +8,7 @@ import {
   impactCounts,
   insertDecision,
   listAssumptions,
+  listConflictTargets,
   listConflictsForTarget,
   listDebt,
   listDecisions,
@@ -76,9 +77,11 @@ resolver.define('resolveConflict', async ({ payload, context }) => {
 });
 
 /** After a decision changes, re-check open work so flags follow the current decision. */
-async function recheckAfterChange(projectKey: string | null, issueKey?: string) {
+async function recheckAfterChange(decision: Pick<Decision, 'id' | 'projectKey'>, issueKey?: string) {
   if (issueKey) await checkIssue(issueKey);
-  if (projectKey) await enqueueProjectRecheck(projectKey);
+  // Work already flagged against this decision is always re-checked, wherever it lives.
+  const flagged = (await listConflictTargets(decision.id)).filter((k) => k !== issueKey);
+  await enqueueProjectRecheck(decision.projectKey, flagged);
 }
 
 resolver.define('decisionDetail', async ({ payload }) => {
@@ -104,7 +107,7 @@ resolver.define('acceptDecision', async ({ payload, context }) => {
   if (!decision || decision.status !== 'proposed' || decision.sourceType === 'confluence') return { ok: false };
   await setStatus(decision.id, 'accepted');
   console.log(`${decision.id} accepted by ${context.accountId ?? 'unknown'}`);
-  await recheckAfterChange(decision.projectKey, context.extension?.issue?.key);
+  await recheckAfterChange(decision, context.extension?.issue?.key);
   return { ok: true };
 });
 
@@ -132,7 +135,7 @@ resolver.define('supersede', async ({ payload, context }) => {
   const [a, b] = await Promise.all([getDecision(oldId).then(visibleOrNull), getDecision(newId).then(visibleOrNull)]);
   if (!a || !b) return { ok: false };
   const ok = await supersede(a.id, b.id);
-  if (ok) await recheckAfterChange(a.projectKey, context.extension?.issue?.key);
+  if (ok) await recheckAfterChange(a, context.extension?.issue?.key);
   return { ok };
 });
 
@@ -149,7 +152,7 @@ resolver.define('supersedeWithNew', async ({ payload, context }) => {
     owners: context.accountId ? [{ accountId: context.accountId }] : [],
   });
   await supersede(old.id, replacement.id);
-  await recheckAfterChange(old.projectKey, context.extension?.issue?.key);
+  await recheckAfterChange(old, context.extension?.issue?.key);
   return { ok: true, replacement };
 });
 

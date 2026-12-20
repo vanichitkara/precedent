@@ -34,7 +34,7 @@ A title prefix like `PAY:` or `[PAY]` scopes the page's decisions to Jira projec
 
 ### 2. See a conflict flagged (1 min)
 1. In any Jira project, create a work item: **"Migrate the orders service to MongoDB"**.
-2. Open it and look at the **Decisions** panel. It shows *Checking this work item against team decisions…*, then, within a few seconds and without a reload, warns: *Conflicts with DL-1*, quoting the clause that's broken.
+2. Open it and look at the **Decisions** panel. (First time on a work item: click the **Apps** button under the title and choose **Decisions**; Jira keeps it open after that.) It shows *Checking this work item against team decisions…*, then, within a few seconds and without a reload, warns: *Conflicts with DL-1*, quoting the clause that's broken.
 3. Click **Yes, it conflicts** or **Not a conflict**. A dismissal is remembered.
 
 Adding a decision later also re-checks existing open work in that project automatically.

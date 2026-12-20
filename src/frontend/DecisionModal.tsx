@@ -22,9 +22,13 @@ import {
   Text,
   TextArea,
   Textfield,
+  Box,
+  xcss,
 } from '@forge/react';
 import type { Decision } from '../types';
 import { call, DecisionSummary, StatusLozenge } from './shared';
+
+const fullWidth = xcss({ width: '100%' });
 
 type AssumptionStatus = 'valid' | 'questioned' | 'invalid';
 interface Assumption {
@@ -155,7 +159,8 @@ export const DecisionModal = ({ decisionId, onClose, onChanged }: { decisionId: 
                     <Tab>Use an existing decision</Tab>
                   </TabList>
                   <TabPanel>
-                    <Stack space="space.100">
+                    <Box xcss={fullWidth}>
+                    <Stack space="space.100" alignInline="stretch">
                       <Label labelFor="new-title">Title</Label>
                       <Textfield id="new-title" name="title" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
                       <Label labelFor="new-statement">Decision</Label>
@@ -172,6 +177,7 @@ export const DecisionModal = ({ decisionId, onClose, onChanged }: { decisionId: 
                         </Button>
                       </Inline>
                     </Stack>
+                    </Box>
                   </TabPanel>
                   <TabPanel>
                     <Stack space="space.100">

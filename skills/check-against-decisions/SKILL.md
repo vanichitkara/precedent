@@ -33,3 +33,5 @@ Record decisions, not task notes: "Session data lives in Redis" is a decision; "
 - Never treat a superseded decision as binding; the result marks those with `status: "superseded"`.
 - Never claim a decision exists that the tools did not return.
 - A `proposed` decision is a suggestion, not a rule. Mention it if relevant, but don't block work on it.
+
+A decision's `cite` only contains a link when the decision has a source page. When `link` says "none", never add, guess or build a URL for it.

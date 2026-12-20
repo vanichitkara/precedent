@@ -2,7 +2,7 @@
  * Rovo action handlers. The same functions back the agent, the skill and the MCP server.
  * Inputs are LLM-extracted, so never trust them for authorization; the caller is in context.
  */
-import { getDecision, getLinks, insertDecision, listDebt, listDecisions, supersede } from './db/decisions';
+import { getDecision, getLinks, insertDecision, listConflictTargets, listDebt, listDecisions, supersede } from './db/decisions';
 import { checkProposal, enqueueProjectRecheck, issueProposalText } from './conflicts/check';
 import { rankCandidates } from './conflicts/candidates';
 import { asUserAccess, linksForViewer, visibleOrNull, visibleTo } from './permissions';
@@ -32,7 +32,8 @@ function logCall(action: string, payload: ActionPayload) {
 
 /** Compact shape for agents: everything needed to cite a decision, nothing more. */
 /** Ready-to-paste reference; agents copy a finished string more reliably than they build one. */
-export const cite = (d: Decision) => (d.sourceUrl ? `[${d.id} · ${d.title}](${d.sourceUrl})` : `${d.id} · ${d.title}`);
+export const cite = (d: Decision) =>
+  d.sourceUrl ? `[${d.id} · ${d.title}](${d.sourceUrl})` : `**${d.id} · ${d.title}** (no source page)`;
 
 const brief = (d: Decision) => ({
   cite: cite(d),
@@ -46,7 +47,8 @@ const brief = (d: Decision) => ({
   reviewBy: d.reviewBy,
   supersededBy: d.supersededBy,
   projectKey: d.projectKey,
-  source: d.sourceUrl,
+  // Spelled out so agents don't fill the gap with a made-up page link.
+  link: d.sourceUrl ?? 'none: this decision has no source page. Do not add or guess a link.',
 });
 
 export async function searchDecisionsAction(payload: ActionPayload) {
@@ -151,6 +153,6 @@ export async function supersedeDecisionAction(payload: ActionPayload) {
   const [a, b] = await Promise.all([getDecision(oldId).then(visibleOrNull), getDecision(newId).then(visibleOrNull)]);
   if (!a || !b) return { error: 'Both decisions must exist' };
   await supersede(a.id, b.id);
-  if (a.projectKey) await enqueueProjectRecheck(a.projectKey); // flags follow the current decision
+  await enqueueProjectRecheck(a.projectKey, await listConflictTargets(a.id)); // flags follow the current decision
   return { superseded: a.id, by: b.id };
 }

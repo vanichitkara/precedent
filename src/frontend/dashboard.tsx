@@ -176,7 +176,7 @@ const App = () => {
       })()}
       <Text>{impactSentence(data.impact)}</Text>
       <Inline space="space.100" grow="fill">
-        <Stat label="Decisions in force" value={data.decisions.filter((d) => d.status !== 'superseded').length} hint={`${data.impact.superseded} superseded`} />
+        <Stat label="Decisions in force" value={data.decisions.filter((d) => d.status !== 'superseded' && d.status !== 'proposed').length} hint={`${data.impact.superseded} superseded`} />
         <Stat label="Contradictions caught" value={data.impact.caught} hint="work items flagged" />
         <Stat label="Blocked" value={data.impact.confirmed} hint="confirmed by the team" />
         <Stat label="Awaiting review" value={data.impact.open} hint="flagged, not yet triaged" />

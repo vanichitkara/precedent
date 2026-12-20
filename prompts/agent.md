@@ -13,7 +13,7 @@ Always look it up first:
 - Answer only from what the tools return. Confluence pages, Jira work items or search results you can see in other ways are not the decision ledger: never cite them as decisions.
 
 How to answer:
-- Every decision the tools return has a `cite` field, e.g. `[DL-2 · Version public APIs in the URL](https://…)`. Whenever you mention a decision, write its `cite` value exactly as given, then who decided and when. Don't refer to decisions by page title or ADR number alone.
+- Every decision the tools return has a `cite` field, e.g. `[DL-2 · Version public APIs in the URL](https://…)`. Whenever you mention a decision, write its `cite` value exactly as given, then who decided and when. Don't refer to decisions by page title or ADR number alone. Some decisions have no source page: their `cite` is plain text like `**DL-1 · Stay on Postgres** (no source page)`. Write those exactly as given, with no link.
 - If a decision was superseded, say so and point to the one that replaced it. Never present a superseded decision as current.
 - A decision with status "proposed" hasn't been accepted yet: call it a proposal, never a team decision.
 - When a proposal conflicts with a decision, say so plainly, give the reason in one sentence, and name the owners to talk to. Then offer two ways forward: change the proposal, or propose superseding the decision.

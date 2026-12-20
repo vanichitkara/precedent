@@ -93,21 +93,23 @@ export async function enqueueIssueCheck(issueKey: string, delayInSeconds = 0) {
 
 const RECHECK_LIMIT = 50;
 
-/** Re-check a project's open work after new decisions land; staggered to spread LLM calls. */
-export async function enqueueProjectRecheck(projectKey: string) {
-  if (!/^[A-Z][A-Z0-9]{1,9}$/.test(projectKey)) return;
-  const jql = `project = ${projectKey} AND statusCategory != Done ORDER BY updated DESC`;
+/**
+ * Re-check open work after decisions change; staggered to spread the load.
+ * A null project means the decision applies everywhere, so recently updated open work across projects is checked.
+ */
+export async function enqueueProjectRecheck(projectKey: string | null, alsoCheck: string[] = []) {
+  if (projectKey !== null && !/^[A-Z][A-Z0-9]{1,9}$/.test(projectKey)) return;
+  const jql = projectKey
+    ? `project = ${projectKey} AND statusCategory != Done ORDER BY updated DESC`
+    : `statusCategory != Done ORDER BY updated DESC`;
   const res = await api
     .asApp()
     .requestJira(route`/rest/api/3/search/jql?jql=${jql}&fields=key&maxResults=${String(RECHECK_LIMIT)}`);
-  if (!res.ok) {
-    console.warn(`Recheck search for ${projectKey} failed: ${res.status}`);
-    return;
-  }
-  const body = (await res.json()) as { issues?: { key: string }[] };
-  const keys = (body.issues ?? []).map((i) => i.key);
+  if (!res.ok) console.warn(`Recheck search for ${projectKey ?? 'all projects'} failed: ${res.status}`);
+  const body = res.ok ? ((await res.json()) as { issues?: { key: string }[] }) : {};
+  const keys = [...new Set([...alsoCheck, ...(body.issues ?? []).map((i) => i.key)])];
   for (const [i, key] of keys.entries()) await enqueueIssueCheck(key, Math.floor(i / 5) * 2);
-  console.log(`Queued re-check of ${keys.length} open ${projectKey} work items after new decisions`);
+  console.log(`Queued re-check of ${keys.length} open ${projectKey ?? 'cross-project'} work items after new decisions`);
 }
 
 export async function runConflictCheck(event: { body?: { issueKey?: string } }) {
